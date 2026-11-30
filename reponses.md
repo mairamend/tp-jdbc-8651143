@@ -36,3 +36,7 @@ Erreur de connexion à la base de données : No suitable driver found for jdbc:m
 Le pilote MySQL Connector/J est donc indispensable pour permettre à notre application Java de communiquer avec MySQL.
 ### 7. Pourquoi ne faut-il jamais pousser un vrai mot de passe dans db.properties sur GitHub ?
 Il ne faut jamais publier un vrai mot de passe sur GitHub parce que des personnes non autorisées pourraient le récupérer et accéder à notre base de données. Cela représente un risque pour la sécurité et la confidentialité des données.
+### 8. Pourquoi commencer par DROP TABLE IF EXISTS ? Que se passe-t-il au deuxièmelancement sans cette ligne ?
+L'instruction DROP TABLE IF EXISTS permet de supprimer la table si elle existe déjà avant de la recréer. Cela permet de repartir sur une base de données propre et vierge à chaque exécution du programme. Sans cette instruction, dès le deuxième lancement, le SGBD déclenchera une SQLException avec l'erreur Table 'compte' already exists lors de l'exécution du CREATE TABLE. 
+### Pourquoi colonnes() utilise-t-elle executeQuery et pas executeUpdate ?
+La méthode colonnes() utilise executeQuery() car la requête SHOW COLUMNS FROM compte est une requête de lecture / consultation qui renvoie un tableau de résultats (lignes et colonnes) encapsulé dans un objet ResultSet. À l'inverse, executeUpdate() est réservé aux requêtes qui modifient les données ou la structure de la base (INSERT, UPDATE, DELETE, CREATE, DROP) et ne renvoie qu'un entier (int) correspondant au nombre de lignes affectées.
