@@ -1,6 +1,25 @@
 package sn.isep.isepcash;
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.SQLException;
+
 public class Main{
     public static void main(String[] args) {
         System.out.println("Bonjour IsepCash");
+        try {
+            ConnexionBD bd = ConnexionBD.depuisFichier("db.properties");
+            try (Connection conn  = bd.ouvrir()){
+                DatabaseMetaData dbMeta = conn.getMetaData();
+                System.out.println("Connectée à " + dbMeta.getDatabaseProductName()+" "+dbMeta.getDatabaseProductVersion());
+            }catch (SQLException e){
+                System.out.println("Erreur de connexion à la base de données : " + e.getMessage());
+            }
+        }catch(IOException  e){
+             
+             System.out.println("Erreur de lecture du fichier : " + e.getMessage());
+        }
+
     }
 }
