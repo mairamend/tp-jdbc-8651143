@@ -25,3 +25,14 @@ Le dossier `target` contient les fichiers générés par Maven lors de la compil
 Il ne faut pas le pousser sur GitHub parce qu'il est généré automatiquement à chaque compilation et peut être recréé avec Maven.
 
 On l'ajoute donc dans `.gitignore` pour éviter de versionner ces fichiers générés.
+
+# Réponses - Partie 2 :
+### 5. Arrêtez MySQL (ou mettez un mauvais mot de passe) et relancez Main . Recopiez le message de l'exception.
+Erreur de connexion à la base de données : Access denied for user 'dev'@'localhost' (using password: YES)
+### 6. Que se passe-t-il si vous retirez la dépendance mysql-connector-j du pom.xml ? Recopiez l'erreur et expliquez-la.
+Lorsque je retire la dépendance mysql-connector-j du fichier pom.xml, Java ne parvient plus à établir une connexion avec MySQL.
+L'erreur obtenue est :
+Erreur de connexion à la base de données : No suitable driver found for jdbc:mysql://localhost:3306/isepcash?
+Le pilote MySQL Connector/J est donc indispensable pour permettre à notre application Java de communiquer avec MySQL.
+### 7. Pourquoi ne faut-il jamais pousser un vrai mot de passe dans db.properties sur GitHub ?
+Il ne faut jamais publier un vrai mot de passe sur GitHub parce que des personnes non autorisées pourraient le récupérer et accéder à notre base de données. Cela représente un risque pour la sécurité et la confidentialité des données.
