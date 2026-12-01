@@ -134,9 +134,7 @@ public class GestionComptes {
     return statistiques;
     }
     public int deposer(String numero, long montant)throws SQLException{
-        if(montant <= 0){
-            throw new IllegalArgumentException("Le montant doit être supérieur à zéro.");
-        }
+        
         String sql = "UPDATE compte SET solde = solde + "+montant+" WHERE numero = '"+numero+"'";
         try (Connection cx = bd.ouvrir();
             Statement st = cx.createStatement();
@@ -164,6 +162,30 @@ public class GestionComptes {
             throw new IllegalArgumentException("Le bonus doit être supérieur à zéro.");
         }
         String sql = "UPDATE compte SET solde = solde + "+bonus+" WHERE type= '"+type+"'";
+        try (Connection cx = bd.ouvrir();
+            Statement st = cx.createStatement();
+            )
+         {
+            int nbRow = st.executeUpdate(sql);
+            return  nbRow;
+         }
+    }
+    public int supprimer(String numero) throws SQLException{
+        if(numero== null || numero.isBlank()){
+            throw new IllegalArgumentException("numero invalide");
+        }
+        String sql = "DELETE FROM compte WHERE numero = '"+numero+"'";
+        try (Connection cx = bd.ouvrir();
+            Statement st = cx.createStatement();
+            )
+         {
+            int nbRow = st.executeUpdate(sql);
+            return  nbRow;
+         }
+    }
+    public int supprimerSoldesNuls() throws SQLException{
+        
+        String sql = "DELETE FROM compte WHERE solde = 0";
         try (Connection cx = bd.ouvrir();
             Statement st = cx.createStatement();
             )

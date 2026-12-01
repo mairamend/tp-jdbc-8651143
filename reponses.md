@@ -71,3 +71,16 @@ Qu'aurait fait `bonusParType` si vous aviez oublié le `WHERE` ? Comment l'aurie
 Sans la clause `WHERE`, la requête aurait augmenté le solde de tous les comptes de la table, et pas uniquement ceux du type demandé.
 
 On l'aurait remarqué grâce à la valeur retournée par `executeUpdate()`, qui aurait indiqué le nombre total de comptes modifiés au lieu du nombre de comptes du type concerné.
+### Question 17
+Quelle différence entre `DELETE FROM compte`, `TRUNCATE TABLE compte` et `DROP TABLE compte` ?
+
+- `DELETE FROM compte` : supprime toutes les lignes de la table, mais conserve la structure de la table.
+- `TRUNCATE TABLE compte` : vide complètement la table en supprimant toutes ses lignes. C'est une opération plus directe que `DELETE`.
+- `DROP TABLE compte` : supprime entièrement la table, y compris sa structure et ses données.
+
+### Question 18
+Avant de lancer un DELETE avec un WHERE compliqué, quelle requête prudente exécutez-vous d'abord dans le client MySQL ?
+
+Il faut d'abord exécuter un `SELECT` avec la même condition `WHERE` que celle prévue dans le `DELETE`.
+
+Cela permet de vérifier les lignes qui seront concernées avant de les supprimer définitivement.

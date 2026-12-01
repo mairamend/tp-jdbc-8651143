@@ -55,6 +55,31 @@ public class Main {
                 for (Compte c : gerer.lister()) {
                     System.out.println(c);
                 }
+                // PARTIE 7 : DELETE
+
+                System.out.println("\n--- PARTIE 7 : DELETE ---");
+
+                // 1. Supprimer un compte existant
+                System.out.println("Suppression 751112222 : "
+                        + gerer.supprimer("751112222") + " ligne(s)");
+
+                // 2. Essayer de supprimer le même compte une deuxième fois
+                System.out.println("Suppression 751112222 : "
+                        + gerer.supprimer("751112222") + " ligne(s)");
+
+                // 3. Retirer 15 000 FCFA du compte 701234500
+                gerer.deposer("701234500", -15000);
+
+                // 4. Supprimer les comptes dont le solde est nul
+                System.out.println("Soldes nuls supprimes : "
+                        + gerer.supprimerSoldesNuls());
+
+                // 5. Afficher les comptes restants
+                System.out.println("\n--- Comptes restants ---");
+
+                for (Compte c : gerer.lister()) {
+                    System.out.println(c);
+                }
             } catch (SQLException e) {
                 System.out.println("Erreur de connexion à la base de données : " + e.getMessage());
             }
