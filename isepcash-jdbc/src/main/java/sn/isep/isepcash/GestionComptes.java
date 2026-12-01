@@ -38,4 +38,13 @@ public class GestionComptes {
         }
         return  columns;
     } 
+    public boolean ajouter(Compte c) throws SQLException{
+        String sql = "INSERT INTO compte (numero, titulaire, type, solde) VALUES ('"+ c.getNumero() + "', '" + c.getTitulaire() + "', '" + c.getType() +"', " + c.getSolde() + ")";
+        
+        return executer(sql) > 0;
+       
+    }
 }
+//Dans GestionComptes , écrivez boolean ajouter(Compte c) : elle construit la requête et
+//l'exécute avec executer . Attention aux apostrophes : une valeur texte s'écrit entre
+//'...' dans la requête, un nombre sans.

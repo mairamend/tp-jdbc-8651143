@@ -40,3 +40,9 @@ Il ne faut jamais publier un vrai mot de passe sur GitHub parce que des personne
 L'instruction DROP TABLE IF EXISTS permet de supprimer la table si elle existe déjà avant de la recréer. Cela permet de repartir sur une base de données propre et vierge à chaque exécution du programme. Sans cette instruction, dès le deuxième lancement, le SGBD déclenchera une SQLException avec l'erreur Table 'compte' already exists lors de l'exécution du CREATE TABLE. 
 ### Pourquoi colonnes() utilise-t-elle executeQuery et pas executeUpdate ?
 La méthode colonnes() utilise executeQuery() car la requête SHOW COLUMNS FROM compte est une requête de lecture / consultation qui renvoie un tableau de résultats (lignes et colonnes) encapsulé dans un objet ResultSet. À l'inverse, executeUpdate() est réservé aux requêtes qui modifient les données ou la structure de la base (INSERT, UPDATE, DELETE, CREATE, DROP) et ne renvoie qu'un entier (int) correspondant au nombre de lignes affectées.
+### 10. Avant d'écrire trouver , que se passe-t-il pour le doublon ? Recopiez le nom de l'exception et le message de MySQL.
+Il n'est pas inserer car il y'a deja un compte avec le meme numéro 
+Nom de l'exception: SQLIntegrityConstraintViolationException
+message d'erreur :Erreur de connexion à la base de données : Duplicate entry '771234567' for key 'compte.PRIMARY'
+###  11. Essayez d'ajouter un compte dont le titulaire est Ndeye N'Diaye . Que se passe-t-il ?
+ça ne marche pas car il y'a un un caracter speciale

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main{
@@ -18,6 +19,17 @@ public class Main{
                 gerer.creerTable();
                 List<String> mesColonnes = gerer.colonnes();
                 mesColonnes.forEach(System.out::println);
+                List<Compte> comptes = new ArrayList<>();
+                comptes.add(new Compte("771234567","Awa Diop","STD",200000));
+                comptes.add(new Compte("781112233","Moussa Fall","PRM",300000));
+                comptes.add(new Compte("701234500","Fatou Sarr","MAR",15000));
+                comptes.add(new Compte("761010101","Ibrahima Ndiaye","STD",0));
+                comptes.add(new Compte("751112222","Khady Ba","PRM",0));
+                comptes.add(new Compte("771234567","Doublon","STD",0));
+                for (Compte compte : comptes) {
+                    System.out.println(gerer.ajouter(compte));
+                }
+                System.out.println(gerer.ajouter(new Compte("769852309", "Ndeye N'Diaye", "STD", 0)));
 
             }catch (SQLException e){
                 System.out.println("Erreur de connexion à la base de données : " + e.getMessage());
