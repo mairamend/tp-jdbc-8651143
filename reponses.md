@@ -84,3 +84,23 @@ Avant de lancer un DELETE avec un WHERE compliqué, quelle requête prudente ex�
 Il faut d'abord exécuter un `SELECT` avec la même condition `WHERE` que celle prévue dans le `DELETE`.
 
 Cela permet de vérifier les lignes qui seront concernées avant de les supprimer définitivement.
+### Question 19
+Les comptes existaient avant l'ajout de `ville`. Pourquoi ont-ils tous la valeur Dakar ? Et pourquoi `courriel` vaut-il `null` ?
+
+Tous les comptes ont la valeur `Dakar` parce que la colonne `ville` a été créée avec la contrainte `DEFAULT 'Dakar'`. MySQL attribue donc cette valeur par défaut aux lignes déjà présentes.
+
+La colonne `courriel` vaut `null` parce qu'elle a été ajoutée sans valeur par défaut et qu'aucune valeur ne lui a encore été attribuée.
+
+### Question 20
+Essayez `MODIFY COLUMN titulaire VARCHAR(5) NOT NULL`. Que répond MySQL ? Pourquoi est-ce une protection utile ?
+
+MySQL refuse la modification si certaines valeurs existantes dans la colonne `titulaire` dépassent cinq caractères. Il renvoie une erreur indiquant que les données ne peuvent pas être converties sans perte.
+
+C'est une protection utile, car elle évite de tronquer ou de perdre des données existantes lors de la modification de la structure d'une table.
+
+### Question 21
+Après la suppression de `courriel`, `lister()` fonctionne toujours. Pourquoi ? Quelle partie du code casserait si vous supprimiez la colonne `solde` ?
+
+`lister()` fonctionne toujours parce que cette méthode récupère uniquement les colonnes `numero`, `titulaire`, `type` et `solde`. Elle ne dépend donc pas de la colonne `courriel`.
+
+Si on supprimait la colonne `solde`, les méthodes qui utilisent cette colonne ne fonctionneraient plus correctement. Par exemple, `lister()` échouerait lorsqu'elle essaierait d'exécuter `rs.getLong("solde")`. Les méthodes `deposer()`, `bonusParType()`, `soldeAuMoins()` et `statistiquesParType()` seraient également affectées.
