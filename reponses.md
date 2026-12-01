@@ -60,3 +60,14 @@ Parce que le numéro du compte est une clé primaire : il est unique dans la tab
 Pourquoi faire la somme en SQL (`SUM`) plutôt que de charger tous les comptes en Java et de les additionner ?
 
 Faire la somme directement en SQL est plus efficace : le serveur MySQL effectue le calcul et renvoie seulement le résultat. Cela évite de transférer tous les comptes vers Java et de parcourir inutilement les données.
+### Question 15
+Pourquoi écrire `solde = solde + 50000` plutôt que de lire le solde en Java, d'ajouter, puis d'écrire le résultat ?
+
+Il est préférable d'effectuer directement le calcul dans SQL, car MySQL met à jour le solde sans avoir besoin de récupérer sa valeur en Java. Cela réduit les échanges entre Java et la base de données et limite les risques de perte de mise à jour lorsque plusieurs opérations sont effectuées simultanément sur le même compte.
+
+### Question 16
+Qu'aurait fait `bonusParType` si vous aviez oublié le `WHERE` ? Comment l'auriez-vous remarqué dans la valeur renvoyée ?
+
+Sans la clause `WHERE`, la requête aurait augmenté le solde de tous les comptes de la table, et pas uniquement ceux du type demandé.
+
+On l'aurait remarqué grâce à la valeur retournée par `executeUpdate()`, qui aurait indiqué le nombre total de comptes modifiés au lieu du nombre de comptes du type concerné.

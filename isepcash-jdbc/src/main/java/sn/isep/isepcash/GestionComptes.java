@@ -133,7 +133,43 @@ public class GestionComptes {
 
     return statistiques;
     }
+    public int deposer(String numero, long montant)throws SQLException{
+        if(montant <= 0){
+            throw new IllegalArgumentException("Le montant doit être supérieur à zéro.");
+        }
+        String sql = "UPDATE compte SET solde = solde + "+montant+" WHERE numero = '"+numero+"'";
+        try (Connection cx = bd.ouvrir();
+            Statement st = cx.createStatement();
+            )
+         {
+            int nbRow = st.executeUpdate(sql);
+            return  nbRow;
+         }
+    }
+    public int changerTitulaire(String numero, String titulaire) throws SQLException {
+        if(titulaire == null || titulaire.isBlank()){
+            throw new IllegalArgumentException("nom de titulaire invalide");
+        }
+        String sql = "UPDATE compte SET titulaire =  '"+titulaire+"' WHERE numero = '"+numero+"'";
+        try (Connection cx = bd.ouvrir();
+            Statement st = cx.createStatement();
+            )
+         {
+            int nbRow = st.executeUpdate(sql);
+            return  nbRow;
+         }
+    }
+    int bonusParType(String type, long bonus)throws SQLException{
+        if(bonus <= 0){
+            throw new IllegalArgumentException("Le bonus doit être supérieur à zéro.");
+        }
+        String sql = "UPDATE compte SET solde = solde + "+bonus+" WHERE type= '"+type+"'";
+        try (Connection cx = bd.ouvrir();
+            Statement st = cx.createStatement();
+            )
+         {
+            int nbRow = st.executeUpdate(sql);
+            return  nbRow;
+         }
+    }
 }
-//Dans GestionComptes , écrivez boolean ajouter(Compte c) : elle construit la requête et
-//l'exécute avec executer . Attention aux apostrophes : une valeur texte s'écrit entre
-//'...' dans la requête, un nombre sans.
