@@ -3,7 +3,9 @@ package sn.isep.isepcash;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GestionComptes {
     private final ConnexionBD bd;
@@ -39,10 +41,97 @@ public class GestionComptes {
         return  columns;
     } 
     public boolean ajouter(Compte c) throws SQLException{
+        if(trouver(c.getNumero()) != null){
+            return false;
+        }
         String sql = "INSERT INTO compte (numero, titulaire, type, solde) VALUES ('"+ c.getNumero() + "', '" + c.getTitulaire() + "', '" + c.getType() +"', " + c.getSolde() + ")";
         
         return executer(sql) > 0;
        
+    }
+    public List<Compte> lister() throws SQLException{
+        List<Compte> comptes = new ArrayList<>();
+        try (Connection cx = bd.ouvrir();
+                Statement st = cx.createStatement();
+                ResultSet rs = st.executeQuery("SELECT * FROM compte ORDER BY numero"))
+            {
+                while (rs.next()) {
+                Compte c = new Compte(rs.getString("numero"),
+                rs.getString("titulaire"),
+                rs.getString("type"), rs.getLong("solde"));
+                comptes.add(c);
+        
+                }
+            }
+            return comptes;
+    }
+    public Compte trouver(String numero) throws SQLException{
+        Compte c = null;
+        try(Connection cx = bd.ouvrir();
+            Statement stmt = cx.createStatement();
+            ResultSet rs = stmt.executeQuery("Select * From compte where numero = '"+numero+"'"))
+            {
+                 if (rs.next()) {
+                    c = new Compte(rs.getString("numero"),
+                    rs.getString("titulaire"),
+                    rs.getString("type"), rs.getLong("solde"));
+                 }
+                 return c;
+            }
+    }
+    public List<Compte> listerParType(String type) throws SQLException{
+        List<Compte> comptesParType = new ArrayList<>();
+        try (Connection cx = bd.ouvrir();
+                Statement st = cx.createStatement();
+                ResultSet rs = st.executeQuery("SELECT * FROM compte where type = '"+type+"' ORDER BY solde desc"))
+            {
+                while(rs.next()) {
+                Compte c = new Compte(rs.getString("numero"),
+                rs.getString("titulaire"),
+                rs.getString("type"), rs.getLong("solde"));
+                comptesParType.add(c);
+        
+                }
+            }
+            return comptesParType;
+    }
+    public List<Compte> soldeAuMoins(long seuil) throws SQLException{
+        List<Compte> comptesSolde = new ArrayList<>();
+        try (Connection cx = bd.ouvrir();
+                Statement st = cx.createStatement();
+                ResultSet rs = st.executeQuery("SELECT * FROM compte where solde >= "+seuil+" ORDER BY numero"))
+            {
+                while (rs.next()) {
+                Compte c = new Compte(rs.getString("numero"),
+                rs.getString("titulaire"),
+                rs.getString("type"), rs.getLong("solde"));
+                comptesSolde.add(c);
+        
+                }
+            }
+            return comptesSolde;
+            
+    }
+   public Map<String, long[]> statistiquesParType() throws SQLException {
+    Map<String, long[]> statistiques = new LinkedHashMap<>();
+
+    String sql = "SELECT type, COUNT(*) AS nombre, SUM(solde) AS total "
+               + "FROM compte GROUP BY type ORDER BY type";
+
+    try (Connection cx = bd.ouvrir();
+         Statement st = cx.createStatement();
+         ResultSet rs = st.executeQuery(sql)) {
+
+        while (rs.next()) {
+            String type = rs.getString("type");
+            long nombre = rs.getLong("nombre");
+            long total = rs.getLong("total");
+
+            statistiques.put(type, new long[]{nombre, total});
+        }
+    }
+
+    return statistiques;
     }
 }
 //Dans GestionComptes , écrivez boolean ajouter(Compte c) : elle construit la requête et

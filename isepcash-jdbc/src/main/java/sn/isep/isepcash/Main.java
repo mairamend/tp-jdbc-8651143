@@ -6,6 +6,7 @@ import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class Main{
     public static void main(String[] args) {
@@ -29,7 +30,13 @@ public class Main{
                 for (Compte compte : comptes) {
                     System.out.println(gerer.ajouter(compte));
                 }
-                System.out.println(gerer.ajouter(new Compte("769852309", "Ndeye N'Diaye", "STD", 0)));
+                //System.out.println(gerer.ajouter(new Compte("769852309", "Ndeye N'Diaye", "STD", 0)));
+                Map<String, long[]> statistiques = gerer.statistiquesParType();
+
+                statistiques.forEach((type, valeurs) ->
+                    System.out.println(type + " : " + valeurs[0]
+                        + " compte(s), " + valeurs[1] + " FCFA")
+                );
 
             }catch (SQLException e){
                 System.out.println("Erreur de connexion à la base de données : " + e.getMessage());

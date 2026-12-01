@@ -45,4 +45,18 @@ Il n'est pas inserer car il y'a deja un compte avec le meme numéro
 Nom de l'exception: SQLIntegrityConstraintViolationException
 message d'erreur :Erreur de connexion à la base de données : Duplicate entry '771234567' for key 'compte.PRIMARY'
 ###  11. Essayez d'ajouter un compte dont le titulaire est Ndeye N'Diaye . Que se passe-t-il ?
-ça ne marche pas car il y'a un un caracter speciale
+ça ne marche pas car il y'a un un caracter speciale 
+### Question 12
+Que se passe-t-il si vous appelez `rs.getString("numero")` sans avoir appelé `rs.next()` ?
+
+Le curseur du `ResultSet` est initialement positionné avant la première ligne. Si on appelle `getString()` avant `rs.next()`, une exception `SQLException` est déclenchée, car aucune ligne n'est encore sélectionnée.
+
+### Question 13
+Dans `trouver`, pourquoi un `if (rs.next())` suffit-il, sans `while` ?
+
+Parce que le numéro du compte est une clé primaire : il est unique dans la table. La requête ne peut donc renvoyer qu'un seul compte au maximum. Un `if` suffit pour vérifier si le compte existe. Si aucune ligne n'est trouvée, la méthode retourne `null`.
+
+### Question 14
+Pourquoi faire la somme en SQL (`SUM`) plutôt que de charger tous les comptes en Java et de les additionner ?
+
+Faire la somme directement en SQL est plus efficace : le serveur MySQL effectue le calcul et renvoie seulement le résultat. Cela évite de transférer tous les comptes vers Java et de parcourir inutilement les données.
